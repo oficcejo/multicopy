@@ -1,0 +1,40 @@
+name = "multicopy-coordinator"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# R2 bucket used as the encrypted file transit store.
+[[r2_buckets]]
+binding = "TRANSIT"
+bucket_name = "multicopy-transit"
+
+# D1 database for device/trust metadata.
+[[d1_databases]]
+binding = "DB"
+database_name = "multicopy"
+database_id = "REPLACE_WITH_D1_ID"
+
+# KV namespace for ephemeral pairing codes (60s TTL).
+[[kv_namespaces]]
+binding = "PAIR_CODES"
+id = "REPLACE_WITH_KV_ID"
+
+# Durable Object for realtime encrypted Pub/Sub (M1).
+[[durable_objects.bindings]]
+name = "REALTIME"
+class_name = "RealtimeChannel"
+
+# DO migration: declares the class export for the runtime.
+[[migrations]]
+tag = "v1"
+new_classes = ["RealtimeChannel"]
+
+[vars]
+COORDINATOR_ORIGIN = "https://multicopy.example.com"
+PAIR_CODE_TTL_SECS = 60
+R2_S3_ENDPOINT = "https://REPLACE_ACCOUNT_ID.r2.cloudflarestorage.com"
+R2_BUCKET = "multicopy-transit"
+R2_PRESIGN_EXPIRES = 300
+
+# Secrets (set via `wrangler secret put`):
+#   R2_ACCESS_KEY_ID
+#   R2_SECRET_ACCESS_KEY

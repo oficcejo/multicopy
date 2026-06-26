@@ -1,0 +1,27 @@
+[package]
+name = "multicopy-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform clipboard & file transfer core (shared by all MultiCopy clients)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+bytes.workspace = true
+sha2.workspace = true
+base64.workspace = true
+tracing.workspace = true
+# realtime transport
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+# crypto
+aes-gcm = "0.10"
+x25519-dalek = { version = "2", features = ["reusable_secrets", "static_secrets"] }
+hkdf = "0.12"
+rand = "0.8"
+# misc
+ulid = "1"

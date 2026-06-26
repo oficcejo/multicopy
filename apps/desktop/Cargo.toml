@@ -1,0 +1,36 @@
+[package]
+name = "multicopy-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "MultiCopy desktop client (Windows / macOS / Linux)"
+
+[lib]
+name = "multicopy_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "multicopy-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+multicopy-core.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+arboard = "3"
+base64 = "0.22"
+sha2 = "0.10"
+reqwest = { workspace = true }
+dirs-next = "2"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

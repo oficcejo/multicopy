@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MultiCopy</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>MultiCopy</h1>
+        <p class="muted">跨端剪贴板与文件互传 · M2 自动同步 + 文件</p>
+      </header>
+
+      <section class="card">
+        <h2>加密链路自检</h2>
+        <label>输入文本
+          <textarea id="demoText" rows="2">Hello, MultiCopy!</textarea>
+        </label>
+        <button id="runDemo">运行 crypto_demo</button>
+        <pre id="demoOut" class="out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>设备配对</h2>
+        <label>本机名称
+          <input id="deviceName" type="text" value="My PC" />
+        </label>
+        <div class="row">
+          <button id="btnInit">生成配对码</button>
+          <button id="btnClaim" class="secondary">输入配对码加入</button>
+        </div>
+        <label>配对码（加入时填写）
+          <input id="pairCode" type="text" placeholder="6位数字" maxlength="6" />
+        </label>
+        <pre id="pairOut" class="out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>实时同步</h2>
+        <div class="row">
+          <button id="btnStart">启动同步</button>
+          <button id="btnSend" class="secondary">手动推送文本</button>
+          <button id="btnRead" class="secondary">读取本机剪贴板</button>
+        </div>
+        <p class="muted" id="syncStatus">未连接</p>
+        <pre id="syncOut" class="out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>文件互传</h2>
+        <label>选择文件（≤10MB）
+          <input id="filePath" type="text" placeholder="文件路径，如 C:\Users\me\doc.pdf" />
+        </label>
+        <div class="row">
+          <button id="btnSendFile">发送文件</button>
+        </div>
+        <pre id="fileOut" class="out"></pre>
+      </section>
+
+      <footer class="muted">Rust core + Tauri 2 · Cloudflare R2 / Workers DO · 自动剪贴板监听</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

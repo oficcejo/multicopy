@@ -1,0 +1,28 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Tauri / desktop
+/apps/desktop/frontend/node_modules/
+/apps/desktop/frontend/dist/
+/apps/desktop/gen/
+/apps/desktop/icons/*.ico~
+*.tsbuildinfo
+
+# Workers / Node
+/workers/node_modules/
+/workers/.wrangler/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.log
+
+# Generated images (keep icon.png)
+/generated-images/
